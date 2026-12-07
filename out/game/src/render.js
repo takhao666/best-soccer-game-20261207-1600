@@ -197,6 +197,18 @@ export function createRenderer(canvas) {
 
   function drawBall(ball) {
     const s = ballScreen(ball);
+    // A fast ball leaves a short trail, so it still reads at speed.
+    const speed = Math.hypot(ball.vx, ball.vy);
+    if (speed > 300) {
+      const nx = -ball.vx / speed;
+      const ny = -ball.vy / speed;
+      for (let i = 3; i >= 1; i -= 1) {
+        ctx.fillStyle = `rgba(255,255,255,${0.10 * (4 - i)})`;
+        ctx.beginPath();
+        ctx.arc(s.x + nx * 9 * i, s.y + ny * 9 * i, 5.5 - i * 0.9, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
     // Shadow stays on the grass; the ball lifts off it as it rises.
     ctx.fillStyle = 'rgba(0,0,0,0.35)';
     ctx.beginPath();
